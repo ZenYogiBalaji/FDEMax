@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 4 — AI Value Engineering Practice | Forward Deployment &amp; Value Delivery</title>
+<style>
+  :root{
+    --ink:#0E1A24;
+    --navy:#102A43;
+    --navy-2:#183B5B;
+    --steel:#486581;
+    --muted:#627D98;
+    --line:#D9E2EC;
+    --bg:#FFFFFF;
+    --bg-soft:#F4F7FA;
+    --bg-tint:#EDF3F8;
+    --teal:#0F9E96;
+    --teal-soft:#E3F4F2;
+    --amber:#B26B00;
+    --amber-soft:#FDF3E3;
+    --plum:#6B4C9A;
+    --plum-soft:#EFEAF7;
+    --radius:10px;
+    --shadow:0 1px 2px rgba(16,42,67,.06), 0 8px 24px rgba(16,42,67,.06);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg-soft);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:1120px;
+    margin:0 auto;
+    background:var(--bg);
+    box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(16,42,67,.08);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1200px 400px at 85% -10%, rgba(15,158,150,.28), transparent 60%),
+      linear-gradient(155deg,#0B1F33 0%, #102A43 55%, #16375A 100%);
+    color:#E6F0F7;
+    padding:44px 56px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero:after{
+    content:"";
+    position:absolute; inset:auto -60px -120px auto;
+    width:340px;height:340px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 0 0 40px rgba(255,255,255,.03), 0 0 0 80px rgba(255,255,255,.02);
+  }
+  .kicker{
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:#7FD9D1; font-weight:700; margin-bottom:14px;
+  }
+  .hero h1{
+    margin:0 0 10px; font-size:34px; line-height:1.15; letter-spacing:-.02em;
+    font-weight:750; color:#fff; max-width:24ch;
+  }
+  .hero .sub{
+    margin:0; font-size:16px; color:#B7CBDC; max-width:68ch;
+  }
+  .hero .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 13px; border-radius:999px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);
+    font-size:12.5px; color:#D8E7F2; text-decoration:none;
+  }
+  .pill b{color:#fff;font-weight:650}
+  .pill:hover{background:rgba(255,255,255,.14)}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:#7FD9D1}
+
+  /* ---------- layout ---------- */
+  .section{padding:38px 56px 8px}
+  .section + .section{border-top:1px solid var(--line)}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:6px}
+  .sec-num{
+    font-size:12px; font-weight:800; letter-spacing:.1em;
+    color:var(--teal); padding-top:4px; min-width:38px;
+  }
+  h2{margin:0; font-size:23px; line-height:1.25; letter-spacing:-.015em; color:var(--navy); font-weight:720}
+  h3{margin:26px 0 10px; font-size:15.5px; letter-spacing:-.005em; color:var(--navy-2); font-weight:680}
+  p{margin:0 0 12px; color:#243B53}
+  .lede{font-size:16px; color:#334E68}
+  .small{font-size:13px; color:var(--muted)}
+  .tight p{margin-bottom:8px}
+
+  .callout{
+    margin:18px 0; padding:14px 18px; border-left:3px solid var(--teal);
+    background:var(--bg-tint); border-radius:0 var(--radius) var(--radius) 0;
+    font-size:14px; color:#243B53;
+  }
+  .callout b{color:var(--navy)}
+  .callout.plum{border-left-color:var(--plum); background:var(--plum-soft)}
+  .callout.amber{border-left-color:var(--amber); background:var(--amber-soft)}
+
+  /* ---------- stage cards ---------- */
+  .stagecards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(285px,1fr));
+    gap:12px; margin:22px 0 10px;
+  }
+  .scard{
+    border:1px solid var(--line); border-radius:var(--radius); background:#fff;
+    box-shadow:var(--shadow); padding:0; overflow:hidden; display:flex; flex-direction:column;
+  }
+  .scard .bar{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:11px 15px; background:var(--bg-soft); border-bottom:1px solid var(--line);
+  }
+  .scard .bar .n{font-size:10.5px; font-weight:800; letter-spacing:.12em; color:var(--teal)}
+  .scard .bar .mv{
+    font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--navy-2); background:#fff; border:1px solid var(--line);
+    padding:2px 7px; border-radius:999px;
+  }
+  .scard h3{margin:0; padding:13px 15px 4px; font-size:16px; color:var(--navy); font-weight:720}
+  .scard .obj{
+    padding:0 15px 10px; font-size:12.8px; color:var(--steel); line-height:1.45;
+    border-bottom:1px dashed var(--line); margin-bottom:10px;
+  }
+  .scard .obj b{color:var(--navy-2)}
+  .scard ul{margin:0 0 12px; padding:0 15px 0 30px; list-style:none}
+  .scard li{
+    position:relative; font-size:12.6px; color:#2A4157; line-height:1.45; margin-bottom:6px;
+  }
+  .scard li:before{
+    content:""; position:absolute; left:-13px; top:6px;
+    width:5px; height:5px; border-radius:50%; background:var(--teal);
+  }
+  .scard .gate{
+    margin:auto 15px 14px; font-size:11px; font-weight:700; color:var(--amber);
+    background:var(--amber-soft); border:1px solid #F0D9B5; padding:4px 9px;
+    border-radius:999px; display:inline-block; align-self:flex-start;
+  }
+
+  /* ---------- swimlanes ---------- */
+  .swim{
+    display:grid; grid-template-columns:132px repeat(5,1fr);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    margin:20px 0 6px; background:#fff;
+  }
+  .swim > div{
+    padding:10px 11px; border-bottom:1px solid var(--line); border-right:1px solid var(--line);
+    font-size:12.3px; line-height:1.4;
+  }
+  .swim > div:nth-child(6n){border-right:none}
+  .swim > div:nth-last-child(-n+6){border-bottom:none}
+  .swim .rh{background:var(--bg-soft); font-weight:700; color:var(--navy); display:flex; align-items:center; gap:8px}
+  .swim .rh .sw-dot{width:7px;height:7px;border-radius:2px;background:var(--teal);flex:none}
+  .swim .rh.r2 .sw-dot{background:#3E7CB1}
+  .swim .rh.r3 .sw-dot{background:var(--amber)}
+  .swim .rh.r4 .sw-dot{background:#5C6B7A}
+  .swim .ch{background:var(--navy); color:#DCE9F5; font-weight:650; font-size:12px; letter-spacing:.02em}
+  .swim .cell{color:#2A4157}
+
+  /* ---------- cards ---------- */
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0}
+  .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:18px 0}
+  .card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:15px 16px;
+    background:#fff; box-shadow:var(--shadow);
+  }
+  .card h4{margin:0 0 6px; font-size:14px; color:var(--navy); font-weight:700}
+  .card p{margin:0; font-size:13px; color:var(--muted); line-height:1.45}
+  .card .tag{
+    font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    font-weight:800; color:var(--teal); display:block; margin-bottom:6px;
+  }
+
+  /* ---------- pod ---------- */
+  .pod-wrap{
+    border:1px solid var(--line); border-radius:var(--radius); padding:18px;
+    background:linear-gradient(180deg,#fff, #FBFDFF); margin:18px 0;
+  }
+  .pod-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap}
+  .pod-head h4{margin:0; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--steel)}
+  .badge{font-size:11px; font-weight:800; letter-spacing:.06em; color:#fff; background:var(--navy); padding:4px 10px; border-radius:999px}
+  .pod-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+  .pod-client{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px}
+  .person{border:1px solid var(--line); border-radius:8px; padding:11px 12px; background:#fff}
+  .person .role{font-size:13px; font-weight:700; color:var(--navy); margin-bottom:3px}
+  .person .what{font-size:11.8px; color:var(--muted); line-height:1.35}
+  .person.client{border-style:dashed; background:var(--bg-soft)}
+  .divider-label{
+    display:flex; align-items:center; gap:10px; margin:14px 0 8px;
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700;
+  }
+  .divider-label:before,.divider-label:after{content:"";height:1px;background:var(--line);flex:1}
+
+  /* ---------- proof rail ---------- */
+  .rail{margin:22px 0 6px; position:relative}
+  .rail:before{
+    content:""; position:absolute; left:19px; top:8px; bottom:8px; width:2px;
+    background:linear-gradient(180deg,var(--teal),#9FD8D4);
+  }
+  .stop{display:grid; grid-template-columns:40px 1fr; gap:16px; margin-bottom:14px; position:relative}
+  .stop .mark{
+    width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--teal);
+    color:var(--teal); font-weight:800; font-size:13px; display:flex;align-items:center;justify-content:center;
+    z-index:1; box-shadow:0 0 0 4px #fff;
+  }
+  .stop.poc .mark{border-color:#3E7CB1;color:#3E7CB1}
+  .stop-body{
+    border:1px solid var(--line); border-radius:var(--radius); padding:13px 15px; background:#fff;
+    box-shadow:var(--shadow);
+  }
+  .stop-body h4{margin:0 0 3px; font-size:14.5px; color:var(--navy); font-weight:720}
+  .stop-body .ask{font-size:13px; color:#334E68; margin-bottom:8px}
+  .mini{display:grid; grid-template-columns:1.4fr 1fr; gap:10px; font-size:12px; color:var(--muted)}
+  .mini b{color:var(--navy-2); font-weight:650; display:block; font-size:11px; letter-spacing:.05em; text-transform:uppercase; margin-bottom:3px}
+  .gate{
+    display:inline-block; margin-top:9px; font-size:11px; font-weight:700;
+    color:var(--amber); background:var(--amber-soft); border:1px solid #F0D9B5;
+    padding:3px 9px; border-radius:999px;
+  }
+
+  /* ---------- focal matrix ---------- */
+  .focal{
+    display:grid; grid-template-columns:150px repeat(5,1fr);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin:16px 0 8px;
+  }
+  .focal > div{
+    padding:9px 10px; border-bottom:1px solid var(--line); border-right:1px solid var(--line);
+    font-size:11.8px; line-height:1.35; background:#fff; color:#2A4157;
+  }
+  .focal > div:nth-child(6n){border-right:none}
+  .focal > div:nth-last-child(-n+6){border-bottom:none}
+  .focal .fh{
+    background:var(--navy); color:#DCE9F5; font-weight:650; font-size:11.6px;
+    text-align:center; letter-spacing:.02em;
+  }
+  .focal .fh.first{text-align:left; background:var(--navy-2)}
+  .focal .fr{background:var(--bg-soft); font-weight:700; color:var(--navy); font-size:12px}
+  .focal .fr small{display:block; font-weight:600; color:var(--muted); font-size:10px; letter-spacing:.06em; text-transform:uppercase}
+  .focal .prod{
+    background:var(--teal-soft); color:#0B6B66; font-weight:750; border-left:2px solid var(--teal);
+  }
+  .focal .prod:after{content:" ●"; font-size:9px; vertical-align:2px; color:var(--teal)}
+  .focal .cons{color:#3B5268}
+  .focal .none{color:#A7B5C2}
+
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); margin:2px 0 4px}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+  /* ---------- table ---------- */
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:12.8px}
+  th{text-align:left; background:var(--navy); color:#DCE9F5; font-weight:650; padding:9px 11px; font-size:11.8px; letter-spacing:.02em}
+  td{padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top; color:#2A4157}
+  tr:nth-child(even) td{background:#FAFCFE}
+  td:first-child{font-weight:650; color:var(--navy)}
+
+  /* ---------- model cards ---------- */
+  .models{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0}
+  .model{
+    border:1px solid var(--line); border-radius:var(--radius); padding:14px 15px;
+    background:#fff; box-shadow:var(--shadow); display:flex; flex-direction:column;
+  }
+  .model .top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px}
+  .model h4{margin:0 0 4px; font-size:14px; color:var(--navy); font-weight:700; line-height:1.25}
+  .model .stage{
+    font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--teal); background:var(--teal-soft); padding:3px 7px; border-radius:5px; white-space:nowrap;
+  }
+  .model .when{font-size:12.2px; color:var(--muted); margin:8px 0 10px; line-height:1.4; flex:1}
+  .model .foot{
+    display:flex; justify-content:space-between; gap:8px; font-size:11.5px;
+    color:var(--steel); border-top:1px dashed var(--line); padding-top:8px;
+  }
+
+  /* ---------- chips ---------- */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0}
+  .chip{
+    font-size:12px; padding:5px 11px; border-radius:999px;
+    background:var(--bg-tint); border:1px solid #D5E3EE; color:var(--navy-2); font-weight:600;
+  }
+  .chip span{color:var(--muted); font-weight:500}
+
+  /* ---------- stack ---------- */
+  .stack{display:grid; gap:5px; margin:16px 0}
+  .layer{
+    display:grid; grid-template-columns:52px 190px 1fr; align-items:center; gap:12px;
+    border:1px solid var(--line); border-radius:8px; padding:9px 12px; background:#fff;
+  }
+  .layer .ln{font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.06em}
+  .layer .lname{font-size:13px; font-weight:700; color:var(--navy)}
+  .layer .ldesc{font-size:12px; color:var(--muted)}
+  .layer.hi{background:var(--teal-soft); border-color:#BFE6E2}
+  .layer.hi .lname{color:#0B6B66}
+
+  /* ---------- timeline ---------- */
+  .time{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin:20px 0 6px; border-top:2px solid var(--line)}
+  .yr{padding:16px 16px 14px; border-right:1px solid var(--line); position:relative}
+  .yr:last-child{border-right:none}
+  .yr:before{content:""; position:absolute; top:-6px; left:16px; width:10px;height:10px;border-radius:50%; background:var(--teal); box-shadow:0 0 0 3px #fff}
+  .yr .y{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:800}
+  .yr h4{margin:5px 0 6px; font-size:14px; color:var(--navy)}
+  .yr p{margin:0; font-size:12.2px; color:var(--muted); line-height:1.45}
+
+  /* ---------- compare ---------- */
+  .compare{display:grid; grid-template-columns:150px 1fr 1fr; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin:18px 0}
+  .compare > div{padding:11px 14px; font-size:12.6px; border-bottom:1px solid var(--line); border-right:1px solid var(--line)}
+  .compare > div:nth-child(3n){border-right:none}
+  .compare > div:nth-last-child(-n+3){border-bottom:none}
+  .compare .h{font-size:11.3px; letter-spacing:.07em; text-transform:uppercase; font-weight:800}
+  .compare .h.old{background:#F1F3F5; color:#6B7784}
+  .compare .h.new{background:var(--navy); color:#DCE9F5}
+  .compare .h.blank{background:#F1F3F5}
+  .compare .lbl{background:var(--bg-soft); font-weight:650; color:var(--navy); font-size:11.6px; letter-spacing:.02em}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:10px; padding:26px 56px 34px; border-top:1px solid var(--line);
+    background:var(--bg-soft); font-size:12px; color:var(--muted);
+    display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  }
+  .foot a{color:var(--navy-2); text-decoration:none; border-bottom:1px solid #C6D6E3}
+  .foot a:hover{color:var(--teal); border-color:var(--teal)}
+  a.inline{color:#0B6B66; text-decoration:none; border-bottom:1px solid #9FD8D4}
+  a.inline:hover{color:var(--teal)}
+
+  @media (max-width:900px){
+    .hero,.section,.foot{padding-left:24px;padding-right:24px}
+    .swim{grid-template-columns:1fr}
+    .swim > div{border-right:none}
+    .grid-3,.grid-2,.models,.pod-grid,.pod-client,.time{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr}
+    .compare > div{border-right:none}
+    .compare .lbl{background:var(--navy); color:#DCE9F5}
+    .layer{grid-template-columns:40px 1fr}
+    .layer .ldesc{grid-column:1 / -1}
+    .focal{grid-template-columns:110px repeat(2,1fr); overflow-x:auto}
+  }
+
+  @media print{
+    body{background:#fff; font-size:9.8pt}
+    .page{box-shadow:none; max-width:none}
+    .hero{padding:24px 28px 20px}
+    .section{padding:18px 28px 4px}
+    .stagecards{grid-template-columns:1fr 1fr; gap:9px}
+    .phase,.card,.model,.stop-body,.person,.layer,.scard{box-shadow:none; page-break-inside:avoid}
+    .swim,.focal,.compare,.pod-wrap,.rail{page-break-inside:avoid}
+    h2,h3{page-break-after:avoid}
+    .foot{padding:14px 28px}
+    *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    @page{size:A4; margin:11mm}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="kicker">Section 4 · Division 1 · Delivery Practice</div>
+    <h1>AI Value Engineering Practice</h1>
+    <p class="sub">Forward deployment for value delivery — across agents, data, robotics, IoT, RPA, DLT and physical AI. Five stages, four engineers, five proofs, one number Finance signs.</p>
+    <div class="meta">
+      <a class="pill" href="https://trustgrid-ai-nine.vercel.app/methodology-engine" target="_blank" rel="noopener">
+        <span class="dot"></span><b>Methodology Engine</b> ↗
+      </a>
+      <span class="pill"><b>7</b> technology families in scope</span>
+      <span class="pill"><b>5</b> stage gates</span>
+      <span class="pill"><b>≤4</b> engineers per pod</span>
+    </div>
+  </header>
+
+  <!-- ============ 4.0 ============ -->
+  <section class="section tight">
+    <div class="sec-head"><div class="sec-num">4.0</div><h2>What this practice is</h2></div>
+    <p class="lede">Forward Deployed Engineering described <em>where</em> we sit. AI Value Engineering describes <em>what we are accountable for</em>: a number Finance signs. The practice is one thing with two halves — the discipline of defining, engineering and proving value, delivered by engineers deployed inside the client's environment.</p>
+    <p>It is not a horizontal function: there is no separate budget owner, because the budget owner is the vertical executive buying the outcome. It is not a vertical: there is no industry P&amp;L. It is the delivery practice that carries Divisions 2 and 3 — and it is deliberately <b>not</b> an agent-only practice. The same five stages and the same five proofs apply to a data pipeline, a robotic cell, a sensor fleet or a settlement ledger.</p>
+    <p><b>It runs on the methodology engine.</b> Deterministic stage gates, named industrial methods, and value that compounds rather than decays —
+      <a class="inline" href="https://trustgrid-ai-nine.vercel.app/methodology-engine" target="_blank" rel="noopener">trustgrid-ai-nine.vercel.app/methodology-engine</a>. This section is the delivery practice that operates it.</p>
+    <div class="callout">
+      <b>The test of the practice.</b> If a client cannot say which of the five proofs they are currently being shown, the pod has stopped doing value engineering and become a project team with better vocabulary.
+    </div>
+  </section>
+
+  <!-- ============ 4.1 stage cards ============ -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">4.1</div><h2>The value lifecycle — five stages, five gates</h2></div>
+    <p>Every engagement runs the same five stages in the same order, whether it lasts six weeks or four quarters. The stage names are the client's language, not ours. Each stage exits on a signature, not a consensus.</p>
+
+    <div class="stagecards">
+
+      <div class="scard">
+        <div class="bar"><span class="n">STAGE 01</span><span class="mv">Discover</span></div>
+        <h3>Value Discovery</h3>
+        <div class="obj"><b>Objective:</b> find where value is trapped and who is allowed to claim it.</div>
+        <ul>
+          <li>Value pool sized from the P&amp;L, not from a use-case list</li>
+          <li>Binding constraint named — the queue, approval or handoff that caps throughput</li>
+          <li>Value owner identified and the KPI they already report agreed</li>
+        </ul>
+        <span class="gate">Exits when the owner accepts the KPI</span>
+      </div>
+
+      <div class="scard">
+        <div class="bar"><span class="n">STAGE 02</span><span class="mv">Design</span></div>
+        <h3>Value Framing</h3>
+        <div class="obj"><b>Objective:</b> convert an opportunity into a testable, costed, falsifiable claim.</div>
+        <ul>
+          <li>Baseline measured and frozen, with its source system named</li>
+          <li>Success threshold pre-registered before anything is built</li>
+          <li>Total cost of ownership modelled — build, run, assure, change</li>
+        </ul>
+        <span class="gate">Exits when owner and Finance sign the frame</span>
+      </div>
+
+      <div class="scard">
+        <div class="bar"><span class="n">STAGE 03</span><span class="mv">Deploy</span></div>
+        <h3>Value Delivery</h3>
+        <div class="obj"><b>Objective:</b> get the thinnest end-to-end path into production without losing the evidence.</div>
+        <ul>
+          <li>Vertical slice used by an operator on real work, unaided</li>
+          <li>Accuracy measured by segment, not as an aggregate score</li>
+          <li>Assurance evidence captured as built, not reconstructed</li>
+        </ul>
+        <span class="gate">Exits when PoC and PoV are passed</span>
+      </div>
+
+      <div class="scard">
+        <div class="bar"><span class="n">STAGE 04</span><span class="mv">Perform</span></div>
+        <h3>Repeatable Realization</h3>
+        <div class="obj"><b>Objective:</b> turn a result into a run-rate that survives the quarter.</div>
+        <ul>
+          <li>Adoption at habitual use, not entitlement or a first login</li>
+          <li>The superseded process retired, or the benefit restated as capacity</li>
+          <li>Three consecutive cycles signed by Finance</li>
+        </ul>
+        <span class="gate">Exits when a run-rate claim is licensed</span>
+      </div>
+
+      <div class="scard">
+        <div class="bar"><span class="n">STAGE 05</span><span class="mv">Prove</span></div>
+        <h3>Value Assurance</h3>
+        <div class="obj"><b>Objective:</b> make the outcome defensible without us in the room.</div>
+        <ul>
+          <li>Assurance dossier complete and versioned with the system</li>
+          <li>Obligations mapped to controls, with owners and dates</li>
+          <li>Client staff certified to operate, and the record kept</li>
+        </ul>
+        <span class="gate">Exits when attestation is signed</span>
+      </div>
+
+    </div>
+
+    <h3>Workstreams running through every stage</h3>
+    <p class="small">Four workstreams run in parallel, not in sequence. Serial phases are the largest single cause of elapsed time in enterprise technology programmes.</p>
+
+    <div class="swim">
+      <div class="ch">Workstream</div>
+      <div class="ch">Discover</div>
+      <div class="ch">Design</div>
+      <div class="ch">Deploy</div>
+      <div class="ch">Perform</div>
+      <div class="ch">Prove</div>
+
+      <div class="rh"><span class="sw-dot"></span>Value</div>
+      <div class="cell">Size the pool; name the owner</div>
+      <div class="cell">Baseline locked; threshold set</div>
+      <div class="cell">First measured lift</div>
+      <div class="cell">Three signed cycles</div>
+      <div class="cell">Ledger audit trail</div>
+
+      <div class="rh r2"><span class="sw-dot"></span>Data</div>
+      <div class="cell">Source inventory; quality probe</div>
+      <div class="cell">Pipeline designed; lineage wired</div>
+      <div class="cell">Live feeds; monitoring on</div>
+      <div class="cell">Drift and freshness checks</div>
+      <div class="cell">Retention and deletion evidence</div>
+
+      <div class="rh r3"><span class="sw-dot"></span>Engineering</div>
+      <div class="cell">Constraint and feasibility scan</div>
+      <div class="cell">Proof of Concept on real sample</div>
+      <div class="cell">Vertical slice in production</div>
+      <div class="cell">SLOs held; cost per outcome</div>
+      <div class="cell">Runbooks; client commits</div>
+
+      <div class="rh r4"><span class="sw-dot"></span>Assurance</div>
+      <div class="cell">Risk class; obligations screened</div>
+      <div class="cell">Controls mapped; DPIA/FRIA</div>
+      <div class="cell">Evidence captured as built</div>
+      <div class="cell">Incidents logged; changes tested</div>
+      <div class="cell">Dossier closed; attestation</div>
+    </div>
+
+    <h3>AI Value Acceleration is the lifecycle, compressed</h3>
+    <p>Acceleration is not a sixth stage and not a separate offering. It is what happens when the five stages run faster on each lap — because the assets are reusable, the evidence carries forward, and decisions are made in the room.</p>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Lever 01</span>
+        <h4>Reusable assets</h4>
+        <p>Kits, connectors and eval sets mean Deploy does not start from zero. This is the only lever that improves with every engagement.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Lever 02</span>
+        <h4>Parallel stages</h4>
+        <p>Data and assurance run alongside delivery. A serial assurance phase adds a quarter and no additional certainty.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Lever 03</span>
+        <h4>One decision owner</h4>
+        <p>Every gate exits on a signature. Waiting for consensus is the largest component of elapsed time in most programmes.</p>
+      </div>
+    </div>
+    <p class="small"><b>Measured as cycle time against the last cycle</b> — not against a benchmark we invented. If the second engagement in an account takes as long as the first, acceleration is not happening.</p>
+  </section>
+
+  <!-- ============ 4.2 technologies ============ -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">4.2</div><h2>Technologies in scope — not just agents</h2></div>
+    <p>The proof standard does not change with the technology. Only the evidence does: a robotics proof is won on cycle time and interventions, a DLT proof on reconciliation exceptions, an RPA proof on what happens in month nine. A practice that can only price agents has nothing to say when the value is in a sensor fleet.</p>
+
+    <table>
+      <thead>
+        <tr><th style="width:16%">Technology family</th><th style="width:29%">Where the value is trapped</th><th style="width:29%">The proof that decides it</th><th style="width:26%">Assurance regime</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Agentic AI &amp; copilots</td>
+          <td>Judgement-heavy work: triage, drafting, research, exception handling</td>
+          <td>PoV against a control; PoP on tail latency and failure modes</td>
+          <td>EU AI Act, NIST AI RMF, ISO/IEC 42001, SR 11-7</td>
+        </tr>
+        <tr>
+          <td>Blockchain / DLT</td>
+          <td>Reconciliation and settlement cost between parties who do not trust each other; disputed audit trails</td>
+          <td>Same transaction on- and off-ledger: exception rate, close time, dispute volume</td>
+          <td>MiCA, DORA, AML/KYC, smart-contract audit, consortium governance</td>
+        </tr>
+        <tr>
+          <td>IoT &amp; edge</td>
+          <td>Uptime, energy and yield visible only at the physical asset; data that exists but never reaches a decision</td>
+          <td>Sensor coverage, false-positive rate at fleet scale, completeness of the signal chain</td>
+          <td>IEC 62443 OT security, device certification, GDPR on telemetry</td>
+        </tr>
+        <tr>
+          <td>Robotics &amp; AMR</td>
+          <td>Throughput per hour, labour redeployment, incident rate — and the space between machines</td>
+          <td>Cycle time, intervention frequency, signed safety case</td>
+          <td>ISO 10218 / TS 15066, ISO 3691-4, ISO 13849, CE marking</td>
+        </tr>
+        <tr>
+          <td>RPA &amp; workflow automation</td>
+          <td>FTE hours in repetitive work; error and rework rates at the seams</td>
+          <td>Bot success rate, exception queue depth, maintenance load per bot at month nine</td>
+          <td>SOX ITGC, least-privilege access, change management</td>
+        </tr>
+        <tr>
+          <td>Physical AI (embodied)</td>
+          <td>Adaptive physical work that fixed automation cannot reach — unstructured pick, inspect, move</td>
+          <td>Success rate in unstructured settings, intervention rate, sim-to-real delta</td>
+          <td>Machinery Regulation 2023/1230, functional safety, insurance</td>
+        </tr>
+        <tr>
+          <td>Data &amp; platform engineering</td>
+          <td>Everything above: freshness, quality, lineage, and an estate nobody has optimised</td>
+          <td>Data freshness, pipeline SLA, cost per pipeline, utilisation</td>
+          <td>ISO 8000, BCBS 239, SOX ITGC, ISO 27001</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout amber">
+      <b>Three technology-specific failure modes worth pricing in.</b> RPA banks fastest and decays fastest — <b>PoRV is the decisive proof</b>, not PoV. Robotics and physical AI move the TTV because commissioning changes the building, not just the software. And DLT value almost never comes from the ledger: it comes from removing a reconciliation step, which means the proof must be measured in the finance close, not in node throughput.
+    </div>
+
+    <h3>The engineering toolkit</h3>
+    <p class="small">Named industrial methods, applied deliberately rather than improvised.</p>
+    <div class="chips">
+      <div class="chip">Value Stream Mapping <span>· Discover — find the queue</span></div>
+      <div class="chip">Theory of Constraints <span>· Discover — find the bottleneck</span></div>
+      <div class="chip">FMEA <span>· Design — failure modes before build</span></div>
+      <div class="chip">Poka-Yoke <span>· Deploy — error-proof the handoff</span></div>
+      <div class="chip">SMED <span>· Deploy — cut changeover, physical or system</span></div>
+      <div class="chip">FinOps <span>· Perform — cost per accepted outcome</span></div>
+      <div class="chip">Throughput Accounting <span>· Perform — bank at the constraint</span></div>
+      <div class="chip">DMAIC <span>· Prove — evidence discipline</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 4.3 cycle vs conventional ============ -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">4.3</div><h2>The delivery cycle vs. a conventional engagement</h2></div>
+    <p>Conventional consulting runs a line: assess, recommend, build, hand over, close. Value appears in the business case at the start and in the status report at the end, and nobody is accountable for the gap. The value cycle runs a loop instead — <b>Discover → Design → Deploy → Perform → Prove</b>, then back to Discover with the assets and the evidence from the last lap.</p>
+
+    <div class="compare">
+      <div class="h blank"></div>
+      <div class="h old">Conventional engagement</div>
+      <div class="h new">The value cycle</div>
+
+      <div class="lbl">Starting point</div>
+      <div>Scope and statement of work</div>
+      <div>A number and its owner</div>
+
+      <div class="lbl">Sequence</div>
+      <div>Assess → recommend → build → hand over → close</div>
+      <div>Discover → design → deploy → perform → prove, then repeat</div>
+
+      <div class="lbl">Evidence</div>
+      <div>Business case up front; status report at the end</div>
+      <div>A proof at every gate; a ledger at the end</div>
+
+      <div class="lbl">Who builds</div>
+      <div>Our team; the client observes</div>
+      <div>Pod plus client engineers, committing from week one</div>
+
+      <div class="lbl">Ending</div>
+      <div>Handover and invoice</div>
+      <div>Capability certificate; benefit still tracked</div>
+
+      <div class="lbl">Second act</div>
+      <div>Starts from zero</div>
+      <div>Starts from the assets, the proofs, and the cost curve</div>
+    </div>
+
+    <p class="small"><b>The loop must close.</b> A cycle that does not return to Discover is a project. Prove feeds the next Discovery with three things: reusable assets, a cost curve that prices the next case, and evidence that shortens the next assurance review. That return path is the first thing lost when a pod is managed as a fixed-scope project.</p>
+  </section>
+
+  <!-- ============ 4.4 pod ============ -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">4.4</div><h2>The pod — four of ours, three of theirs</h2></div>
+    <p>A fifth engineer on our side means the scope is too large, or the pod has quietly become a project team.</p>
+
+    <div class="pod-wrap">
+      <div class="pod-head">
+        <h4>Forward-deployed pod</h4>
+        <span class="badge">Maximum 4</span>
+      </div>
+      <div class="pod-grid">
+        <div class="person">
+          <div class="role">FDE Lead</div>
+          <div class="what">The number, the relationship, the sequencing. Holds a P&amp;L conversation and a code review in the same afternoon.</div>
+        </div>
+        <div class="person">
+          <div class="role">Domain Engineer</div>
+          <div class="what">The workflow and the industry content. Models the process and knows where it actually breaks — in a plant, a terminal or a ledger.</div>
+        </div>
+        <div class="person">
+          <div class="role">AI Agentic Engineer</div>
+          <div class="what">Agent design, tools, retrieval, evaluation. Builds the intelligent layer and owns its eval sets.</div>
+        </div>
+        <div class="person">
+          <div class="role">AI Operational Engineer</div>
+          <div class="what">Reliability, cost, deployment, monitoring. Runs it at 3am and holds cost per accepted outcome to target.</div>
+        </div>
+      </div>
+
+      <div class="divider-label">Client side — roles, not attendees</div>
+      <div class="pod-client">
+        <div class="person client">
+          <div class="role">Client Product Lead</div>
+          <div class="what">Priorities, trade-offs, and the decision at each gate.</div>
+        </div>
+        <div class="person client">
+          <div class="role">Client Project Lead</div>
+          <div class="what">Dependencies, access, sign-offs, the path to production.</div>
+        </div>
+        <div class="person client">
+          <div class="role">Functional Lead</div>
+          <div class="what">The process change, adoption, and retirement of the old way of working.</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="small">The functional lead is the role most often missing and most often the reason a benefit fails to repeat. A product lead can approve a deployment; only the functional lead can change how the work is actually done. Where the technology is physical, the domain engineer is an OT or robotics engineer — and the safety case is part of the deliverable, not an appendix.</p>
+  </section>
+
+  <!-- ============ 4.5 engagement models ============ -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">4.5</div><h2>Engagement models</h2></div>
+    <p>Six shapes, each entering the lifecycle at a different stage. Choosing the wrong one is the most common commercial error: a proof sold to a client who needs a decision, or a diagnostic sold to a client who has already decided.</p>
+
+    <div class="models">
+      <div class="model">
+        <div class="top"><h4>Value diagnostic</h4><span class="stage">Discover</span></div>
+        <div class="when">The board needs a decision, not a build.</div>
+        <div class="foot"><span>3–5 weeks</span><span>Fixed fee</span></div>
+      </div>
+      <div class="model">
+        <div class="top"><h4>Value sprint</h4><span class="stage">Discover → Design</span></div>
+        <div class="when">The case must be de-risked before anyone commits capital.</div>
+        <div class="foot"><span>4–6 weeks</span><span>Fixed fee</span></div>
+      </div>
+      <div class="model">
+        <div class="top"><h4>Proof engagement</h4><span class="stage">Design → Deploy</span></div>
+        <div class="when">Technical feasibility is the open question.</div>
+        <div class="foot"><span>10–14 weeks</span><span>Fixed to proofs</span></div>
+      </div>
+      <div class="model">
+        <div class="top"><h4>Deployment &amp; banking</h4><span class="stage">Deploy → Perform</span></div>
+        <div class="when">Value is agreed; execution and adoption are the risk.</div>
+        <div class="foot"><span>2–4 quarters</span><span>Fixed + outcome share</span></div>
+      </div>
+      <div class="model">
+        <div class="top"><h4>Embedded value engineering</h4><span class="stage">Any, ongoing</span></div>
+        <div class="when">Multiple use cases, one platform, compounding expected.</div>
+        <div class="foot"><span>Quarterly cycles</span><span>Retainer + gain share</span></div>
+      </div>
+      <div class="model">
+        <div class="top"><h4>Value assurance &amp; rescue</h4><span class="stage">Prove</span></div>
+        <div class="when">A programme has stalled, or an audit is coming.</div>
+        <div class="foot"><span>6–12 weeks</span><span>Fixed fee</span></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Two rules on model selection.</b> Never sell a proof to a client whose real question is strategic — they will treat the proof as procrastination. Never sell deployment before Framing is signed — a deployment without a frame is a build with no definition of done.
+    </div>
+  </section>
+
+  <!-- ============ 4.6 proofs + focal model ============ -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">4.6</div><h2>The five proofs</h2></div>
+    <p>The proofs are the practice's evidence standard and the engine's stage gates in practice. They escalate: each answers a harder question, and each is a gate to the next. All five are required; none can be skipped by asserting the one below it.</p>
+
+    <div class="rail">
+      <div class="stop poc">
+        <div class="mark">1</div>
+        <div class="stop-body">
+          <h4>Proof of Concept</h4>
+          <div class="ask">Can it work at all, on our data, in our building?</div>
+          <div class="mini">
+            <div><b>Evidence</b>Task-level accuracy on a representative sample; failure taxonomy documented; long tail visible; physical constraints measured</div>
+            <div><b>Produced in</b>Design stage</div>
+          </div>
+          <span class="gate">Licenses spend on Framing and Deploy — nothing more</span>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="mark">2</div>
+        <div class="stop-body">
+          <h4>Proof of Value</h4>
+          <div class="ask">Does it pay, here?</div>
+          <div class="mini">
+            <div><b>Evidence</b>Locked baseline; control or matched cohort; identical metric both sides; confidence interval; decision on the lower bound</div>
+            <div><b>Produced in</b>Deploy stage</div>
+          </div>
+          <span class="gate">Licenses deployment and an in-flight benefit</span>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="mark">3</div>
+        <div class="stop-body">
+          <h4>Proof of Performance</h4>
+          <div class="ask">Does it hold at production standard?</div>
+          <div class="mini">
+            <div><b>Evidence</b>SLOs attained; p95 and p99 latency; accuracy by segment; adversarial input; rollback tested; security and safety reviewed</div>
+            <div><b>Produced in</b>Deploy stage</div>
+          </div>
+          <span class="gate">Licenses operation and handover to a run team</span>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="mark">4</div>
+        <div class="stop-body">
+          <h4>Proof of Recurring Value</h4>
+          <div class="ask">Does it pay every cycle?</div>
+          <div class="mini">
+            <div><b>Evidence</b>Three consecutive finance-signed cycles; adoption at activated and habitual use; attrition tracked; old process retired</div>
+            <div><b>Produced in</b>Perform stage</div>
+          </div>
+          <span class="gate">Licenses a run-rate claim and the removal of the pilot label</span>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="mark">5</div>
+        <div class="stop-body">
+          <h4>Proof of Compounding</h4>
+          <div class="ask">Is the next one cheaper?</div>
+          <div class="mini">
+            <div><b>Evidence</b>Deployment two vs one on cycle time, build cost, cost per outcome; named reuse; marginal cost per added use case</div>
+            <div><b>Produced in</b>Next Discover</div>
+          </div>
+          <span class="gate">Licenses calling this a practice — and pricing from a curve, not a guess</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="focal">The Focal Value Creation Model</h3>
+    <p>Read this matrix as the operating model of the practice. <b>Rows are the five value stages; columns are the five proofs.</b> Every stage does something to every proof — setting, instrumenting, consuming or attesting it — but <b>each proof is produced exactly once</b>. The highlighted cells are the only places where evidence is created rather than used.</p>
+
+    <div class="focal">
+      <div class="fh first">Value stage ↓ &nbsp;/&nbsp; Proof →</div>
+      <div class="fh">Proof of Concept</div>
+      <div class="fh">Proof of Value</div>
+      <div class="fh">Proof of Performance</div>
+      <div class="fh">Proof of Recurring Value</div>
+      <div class="fh">Proof of Compounding</div>
+
+      <div class="fr">Value Discovery<small>Discover</small></div>
+      <div class="cons">Sample scoped</div>
+      <div class="cons">Threshold set</div>
+      <div class="cons">SLOs agreed</div>
+      <div class="cons">KPI and formula fixed</div>
+      <div class="prod">Prior cycle compared</div>
+
+      <div class="fr">Value Framing<small>Design</small></div>
+      <div class="prod">Feasibility proven</div>
+      <div class="cons">Baseline locked</div>
+      <div class="cons">Instrumented</div>
+      <div class="cons">Measurement plan</div>
+      <div class="cons">Priced into frame</div>
+
+      <div class="fr">Value Delivery<small>Deploy</small></div>
+      <div class="cons">Re-used</div>
+      <div class="prod">Lift vs control</div>
+      <div class="prod">Production standard held</div>
+      <div class="cons">Telemetry live</div>
+      <div class="cons">Asset tagged</div>
+
+      <div class="fr">Repeatable Realization<small>Perform</small></div>
+      <div class="none">—</div>
+      <div class="cons">Re-checked</div>
+      <div class="cons">Monitored</div>
+      <div class="prod">Three signed cycles</div>
+      <div class="cons">Cost curve measured</div>
+
+      <div class="fr">Value Assurance<small>Prove</small></div>
+      <div class="none">—</div>
+      <div class="cons">Audited</div>
+      <div class="cons">Audited</div>
+      <div class="cons">Attested</div>
+      <div class="cons">Reviewed</div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:#E3F4F2;border-left:2px solid #0F9E96"></i>Evidence produced</span>
+      <span><i style="background:#fff;border:1px solid #D9E2EC"></i>Consumed or prepared</span>
+      <span><i style="background:#F4F7FA"></i>Not applicable</span>
+    </div>
+
+    <div class="callout plum">
+      <b>Why the model is shaped this way.</b> PoC and PoV are produced in consecutive stages, which is why pilots feel fast and bank nothing. PoRV cannot be produced before month four, and PoComp cannot be produced inside the same cycle at all — it needs a second deployment to compare against. That is the structural reason compounding is rare: it is the only proof that cannot be manufactured within a single engagement.
+    </div>
+  </section>
+
+  <!-- ============ 4.7 stack ============ -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">4.7</div><h2>Where value engineering sits in the stack</h2></div>
+    <p>The <a class="inline" href="https://trustgrid-ai-nine.vercel.app/methodology-engine" target="_blank" rel="noopener">methodology engine</a> describes six vertically integrated tiers. Value engineering is not a layer on top of the stack — it is the discipline that prices every layer beneath it.</p>
+
+    <div class="stack">
+      <div class="layer"><div class="ln">L01</div><div class="lname">Infrastructure</div><div class="ldesc">GPU clusters, lossless fabrics, sovereign power, sensor estates — costed per accepted outcome, not per token or per device</div></div>
+      <div class="layer"><div class="ln">L02</div><div class="lname">Intelligence</div><div class="ldesc">Model serving, quantization, fine-tuning — chosen backwards from the cost target</div></div>
+      <div class="layer"><div class="ln">L03</div><div class="lname">Agents &amp; devices</div><div class="ldesc">Tool access, memory, retrieval, actuators — evaluated against task-level thresholds, not aggregate scores</div></div>
+      <div class="layer"><div class="ln">L04</div><div class="lname">Operations</div><div class="ldesc">Self-healing execution, telemetry, Poka-Yoke gates — where PoP is won or lost</div></div>
+      <div class="layer"><div class="ln">L05</div><div class="lname">Governance</div><div class="ldesc">EU AI Act, ISO 42001, IEC 62443, SR 11-7 — evidence captured as built, not reconstructed</div></div>
+      <div class="layer hi"><div class="ln">L06</div><div class="lname">Business value</div><div class="ldesc">Unit economics, banked ledger, compounding curve — this practice's home tier</div></div>
+    </div>
+
+    <h3>Compounding, by design</h3>
+    <div class="time">
+      <div class="yr"><div class="y">Year 1</div><h4>Foundation</h4><p>The pod is deployed. Baselines lock. The first proofs pass and the first number is banked.</p></div>
+      <div class="yr"><div class="y">Year 2</div><h4>Acceleration</h4><p>Assets compound. Cycle time falls. The second and third deployments cost less than the first.</p></div>
+      <div class="yr"><div class="y">Year 3</div><h4>Compounding</h4><p>Cost per outcome is on a declining curve. New cases are priced from evidence, not from estimates.</p></div>
+      <div class="yr"><div class="y">Year N</div><h4>Operating capability</h4><p>The client runs it. Our pod has moved on, and the capability claim survives without us in the room.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 4.8 client keeps ============ -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">4.8</div><h2>What the client keeps</h2></div>
+    <p>Transfer is not a closing slide. At the end of the fifth stage the client holds, demonstrably:</p>
+    <div class="grid-3">
+      <div class="card"><h4>Models and prompts</h4><p>With version history, and the eval sets that test them.</p></div>
+      <div class="card"><h4>The pipeline</h4><p>In their repository, deployable by their engineers.</p></div>
+      <div class="card"><h4>Runbooks</h4><p>Certified against by their staff, with the certification record.</p></div>
+      <div class="card"><h4>The evidence</h4><p>A dossier they can hand to an auditor without us in the room.</p></div>
+      <div class="card"><h4>The economics</h4><p>A cost model their Finance team owns and can update.</p></div>
+      <div class="card"><h4>And nothing else</h4><p>No dependency, no retainer implied by architecture, no lock-in dressed as partnership.</p></div>
+    </div>
+    <p class="small">If any of the five is missing, the assurance stage does not close and the capability claim is withdrawn. That is a harder line than most practices take — and it is why the next engagement starts faster.</p>
+  </section>
+
+  <!-- ============ 4.9 interfaces ============ -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">4.9</div><h2>Interfaces</h2></div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Division 2 · Section 5</span>
+        <h4>Horizontal functions</h4>
+        <p>The pod delivers GRC, ESG, data integration or CIO operations through the same five stages and five proofs. The function supplies domain content; the pod supplies delivery and evidence.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Division 3 · Section 6</span>
+        <h4>Industry verticals</h4>
+        <p>The vertical supplies the buyer, the workflow and the regulatory stack. The proof standard does not change by industry — which is what lets a client compare two engagements honestly.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Section 3</span>
+        <h4>The value spine</h4>
+        <p>The ledger entry produced at stage four is the same object the enterprise spine defines. This section is where that object is manufactured.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>Section 4 · AI Value Engineering Practice — Forward Deployment &amp; Value Delivery</div>
+    <div>Runs on the <a href="https://trustgrid-ai-nine.vercel.app/methodology-engine" target="_blank" rel="noopener">TRUSTGRID methodology engine</a> · deterministic stage gates · compounding value</div>
+  </footer>
+
+</div>
+</body>
+</html>
